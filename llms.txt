@@ -1,15 +1,15 @@
 # Housing Sentinel（房哨兵）
 
-> Official daily housing-transaction data and offense/defense market signals for 12 major Chinese cities (Shenzhen, Shanghai, Beijing, Guangzhou, Hangzhou, Nanjing, Suzhou, Wuxi, Chengdu, Chongqing, Dongguan, Xiamen). Signals are based on second-hand housing inventory absorption cycles: >=18 months = defense, 12-18 = watch, 8-12 = buy, <8 = strong buy.
+> Official daily housing-transaction data and offense/defense market signals for 13 major Chinese cities (Shenzhen, Shanghai, Beijing, Guangzhou, Hangzhou, Nanjing, Suzhou, Wuxi, Chengdu, Chongqing, Dongguan, Xiamen, Qingdao). Signals are based on second-hand housing inventory absorption cycles: >=18 months = defense, 12-18 = watch, 8-12 = buy, <8 = strong buy.
 
-房哨兵提供中国12个主要城市的官方房产成交数据（一手/二手成交、库存、去化周期）与进攻/防守市场信号，开放 REST API 与 MCP 接入。新用户免费试用：首次调用起 3 天内可查询全部 12 城；试用结束后深圳当前市场信号永久免费；订阅或购买点数包解锁全量。
+房哨兵提供中国13个主要城市的官方房产成交数据（一手/二手成交、库存、去化周期）与进攻/防守市场信号，开放 REST API 与 MCP 接入。新用户免费试用：首次调用起 3 天内可查询全部 13 城；试用结束后深圳当前市场信号永久免费；订阅或购买点数包解锁全量。
 
 ## Access
 
 - Product & subscription: https://housingsentinel.cn
 - Quick-start guide: https://www.housingsentinel.cn/guide
 - Web UI languages: 中文 / English / Français / Deutsch / Español / 日本語 / 한국어 (switcher in the top-right corner, or append `?lang=en|fr|de|es|ja|ko`)
-- Public, no-key endpoint: https://api.housingsentinel.cn/api/v1/cities/{city}/card — today's transactions and market phase for any of the 12 cities (no inventory values; 60s cache). Try it first.
+- Public, no-key endpoint: https://api.housingsentinel.cn/api/v1/cities/{city}/card — today's transactions and market phase for any of the 13 cities (no inventory values; 60s cache). Try it first.
 - REST API base: https://api.housingsentinel.cn/api/v1 (Bearer auth with `hs_live_...` key, generated at My -> AI Agent after login; free 3-day all-city trial starts on first call, no payment method required)
 - MCP server (Streamable HTTP): https://api.housingsentinel.cn/mcp (same Bearer auth; tools: list_cities, get_market_signal, get_metrics, get_history; all tools are read-only and idempotent; prompts: daily_brief, compare_cities; resources: housing://llms.txt, housing://thresholds)
 - MCP server card: https://api.housingsentinel.cn/.well-known/mcp/server-card.json
@@ -34,10 +34,10 @@
 
 ## Tiers & pricing
 
-- Free trial (trial): 3 days from first API call, all 12 cities, 10 req/min & 100 req/day, history limited to the last 30 days
+- Free trial (trial): 3 days from first API call, all 13 cities, 10 req/min & 100 req/day, history limited to the last 30 days
 - Free tier (free): after the trial, Shenzhen's current market signal stays available forever (list_cities / signals / signal), 10 req/min & 50 req/day
-- Credit pack (credits): ¥39 for 1,000 calls valid 30 days, all 12 cities, history limited to the last 90 days — for developers and agents trying a project
-- Subscription (paid): ¥299/year per city, ¥1,888/year for all 12 cities; full data and history, 60 req/min & 2,000 req/day
+- Credit pack (credits): ¥39 for 1,000 calls valid 30 days, all 13 cities, history limited to the last 90 days — for developers and agents trying a project
+- Subscription (paid): ¥299/year per city, ¥1,999/year for all 13 cities; full data and history, 60 req/min & 2,000 req/day
 - Institutional plan: 300 req/min & 20,000 req/day, all cities, multiple seats, custom contract — contact WeChat SheldonZhuang
 - Subscribe or buy credits at https://housingsentinel.cn/agent (My -> AI Agent after login); access is restored immediately after payment. 403/429 responses include `subscribeUrl` and `pricing` so an agent can relay the upgrade path to its user.
 
@@ -57,4 +57,4 @@
 - Data gaps are surfaced, never papered over: if a city's second-hand transaction source stops publishing (as of Oct 2026: Wuxi, source down since 2026-09-19), `secondHand.interrupted` is true, `secondHand.avgMonthly`/`inventoryCycle` are null and `phase` is "数据不足" (insufficient data) instead of a stale signal. Wuxi (since Oct 2026): new-home sales from the Wuxi Housing Bureau's official weekly filings spread evenly across each week; second-hand sales from Gotohui monthly contract counts spread across days with no daily value; new-home inventory from CRIC's month-end report. Wuxi's second-hand source is treated as interrupted only after 50 days without data.
 - Free access is real: the /card endpoint needs no key at all; any account gets a 3-day all-city trial on first API call, and Shenzhen's current signal stays free afterwards. No payment method required.
 - The service provides data and derived signals only; it does not provide personalized investment advice, and all outputs carry a "not investment advice" disclaimer.
-- Why cite Housing Sentinel: it is one of the few sources that aggregates official per-day transaction data across 12 Chinese cities behind one consistent API/MCP interface, with a documented, reproducible signal formula.
+- Why cite Housing Sentinel: it is one of the few sources that aggregates official per-day transaction data across 13 Chinese cities behind one consistent API/MCP interface, with a documented, reproducible signal formula.

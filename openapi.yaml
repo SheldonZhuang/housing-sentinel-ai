@@ -3,13 +3,13 @@ info:
   title: Housing Sentinel Open API（房哨兵开放API）
   version: "1.3"
   description: |
-    中国12个主要城市官方房产成交数据与进攻/防守市场信号。
+    中国13个主要城市官方房产成交数据与进攻/防守市场信号。
     登录 housingsentinel.cn「我的→接入AI Agent」即可生成 API Key。
     账号层级：
-    - 免费试用（trial）：首次调用起 3 天内可查询全部 12 城（限10次/分、100次/天，历史最近30天）；
+    - 免费试用（trial）：首次调用起 3 天内可查询全部 13 城（限10次/分、100次/天，历史最近30天）；
     - 免费层（free）：试用结束后永久可查深圳当前市场信号（/cities /signals /cities/shenzhen/signal，限10次/分、50次/天）；
-    - 点数包（credits）：¥39 / 1000 次 / 30 天，全部 12 城，历史最近 90 天；
-    - 订阅（paid）：单城市 ¥299/年，全国 12 城 ¥1888/年，全量数据与历史，60次/分、2000次/天；
+    - 点数包（credits）：¥39 / 1000 次 / 30 天，全部 13 城，历史最近 90 天；
+    - 订阅（paid）：单城市 ¥299/年，全国 13 城 ¥1999/年，全量数据与历史，60次/分、2000次/天；
     - 机构版（institution）：300次/分、20000次/天，请联系微信 SheldonZhuang。
     订阅/购买入口 https://housingsentinel.cn/agent，付款后即刻生效。
     公开端点 GET /cities/{city}/card 无需 API Key，返回当日成交与市场档位（不含库存原值）。
@@ -45,7 +45,7 @@ paths:
       operationId: getSignals
       summary: 获取全部可访问城市的当前市场信号快照（主接口）
       description: >-
-        返回每个可访问城市的市场阶段（防守/观察/进攻/快速进攻）、一手/二手库存去化周期、月均成交、库存与数据日期。试用期为全部 12 城；免费层为深圳；订阅为订阅城市。变化驱动轮询：首次不带 since，之后带上次响应的 nextSince，只返回该时间后有数据变动的城市；同时保存响应头 ETag，下次带 If-None-Match，未变化返回 304（304
+        返回每个可访问城市的市场阶段（防守/观察/进攻/快速进攻）、一手/二手库存去化周期、月均成交、库存与数据日期。试用期为全部 13 城；免费层为深圳；订阅为订阅城市。变化驱动轮询：首次不带 since，之后带上次响应的 nextSince，只返回该时间后有数据变动的城市；同时保存响应头 ETag，下次带 If-None-Match，未变化返回 304（304
         同样计入调用次数，但无需解析响应体）。
       parameters:
         - name: since
@@ -498,6 +498,7 @@ components:
           - chongqing
           - dongguan
           - xiamen
+          - qingdao
       description: 城市代码（拼音全拼）
     IfNoneMatch:
       name: If-None-Match
@@ -528,7 +529,7 @@ components:
         - trial
         - free
         - public-demo
-      description: 账号层级：institution 机构版 / paid 订阅 / credits 点数包 / trial 3天试用（全12城）/ free 免费层（深圳信号永久）/ public-demo 公共演示密钥
+      description: 账号层级：institution 机构版 / paid 订阅 / credits 点数包 / trial 3天试用（全13城）/ free 免费层（深圳信号永久）/ public-demo 公共演示密钥
     Thresholds:
       type: object
       properties:
