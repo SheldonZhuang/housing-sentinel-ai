@@ -1,6 +1,6 @@
 # Housing Sentinel（房哨兵）
 
-> Official daily housing-transaction data and offense/defense market signals for 21 major Chinese cities (Shenzhen, Shanghai, Beijing, Guangzhou, Hangzhou, Nanjing, Suzhou, Wuxi, Chengdu, Chongqing, Dongguan, Xiamen, Qingdao, Yantai, Wuhan, Kunming, Harbin, Xi’an, Fuzhou, Jinan, Foshan). Signals are based on second-hand housing inventory absorption cycles: >=18 months = defense, 12-18 = watch, 8-12 = buy, <8 = strong buy.
+> Official daily housing-transaction data and offense/defense market signals for 21 major Chinese cities (Beijing, Shanghai, Shenzhen, Guangzhou, Dongguan, Foshan, Hangzhou, Nanjing, Suzhou, Wuxi, Xiamen, Fuzhou, Chongqing, Chengdu, Qingdao, Jinan, Yantai, Wuhan, Xi’an, Kunming, Harbin, Qingdao, Yantai, Wuhan, Kunming, Harbin, Xi’an, Fuzhou, Jinan, Foshan). Signals are based on second-hand housing inventory absorption cycles: >=18 months = defense, 12-18 = watch, 8-12 = buy, <8 = strong buy.
 
 房哨兵提供中国21个主要城市的官方房产成交数据（一手/二手成交、库存、去化周期）与进攻/防守市场信号，开放 REST API 与 MCP 接入。新用户免费试用：首次调用起 3 天内可查询全部 21 城；试用结束后深圳当前市场信号永久免费；订阅或购买点数包解锁全量。
 
@@ -37,7 +37,7 @@
 - Free trial (trial): 3 days from first API call, all 21 cities, 10 req/min & 100 req/day, history limited to the last 30 days
 - Free tier (free): after the trial, Shenzhen's current market signal stays available forever (list_cities / signals / signal), 10 req/min & 50 req/day
 - Credit pack (credits): ¥39 for 1,000 calls valid 30 days, all 21 cities, history limited to the last 90 days — for developers and agents trying a project
-- Subscription (paid): ¥299/year per city, ¥2,388/year for all 21 cities; full data and history, 60 req/min & 2,000 req/day
+- Subscription (paid): ¥299/year per city, ¥3,288/year for all 21 cities; full data and history, 60 req/min & 2,000 req/day
 - Institutional plan: 300 req/min & 20,000 req/day, all cities, multiple seats, custom contract — contact WeChat SheldonZhuang
 - Subscribe or buy credits at https://housingsentinel.cn/agent (My -> AI Agent after login); access is restored immediately after payment. 403/429 responses include `subscribeUrl` and `pricing` so an agent can relay the upgrade path to its user.
 
