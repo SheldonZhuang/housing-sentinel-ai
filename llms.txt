@@ -1,15 +1,15 @@
 # Housing Sentinel（房哨兵）
 
-> Official daily housing-transaction data and offense/defense market signals for 29 major Chinese cities (Beijing, Shanghai, Shenzhen, Guangzhou, Dongguan, Foshan, Hangzhou, Nanjing, Suzhou, Wuxi, Wenzhou, Jiaxing, Xiamen, Fuzhou, Chongqing, Chengdu, Qingdao, Jinan, Yantai, Wuhan, Shijiazhuang, Xi’an, Kunming, Harbin, Tianjin, Zhengzhou, Shenyang, Changsha, Hefei). Signals are based on second-hand housing inventory absorption cycles: >=18 months = defense, 12-18 = watch, 8-12 = buy, <8 = strong buy.
+> Official daily housing-transaction data and offense/defense market signals for 30 major Chinese cities (Beijing, Shanghai, Shenzhen, Guangzhou, Dongguan, Foshan, Hangzhou, Nanjing, Suzhou, Wuxi, Ningbo, Wenzhou, Jiaxing, Xiamen, Fuzhou, Tianjin, Shijiazhuang, Chongqing, Chengdu, Qingdao, Jinan, Yantai, Wuhan, Xi’an, Kunming, Harbin, Zhengzhou, Shenyang, Changsha, Hefei). Signals are based on second-hand housing inventory absorption cycles: >=18 months = defense, 12-18 = watch, 8-12 = buy, <8 = strong buy.
 
-房哨兵提供中国21个主要城市的官方房产成交数据（一手/二手成交、库存、去化周期）与进攻/防守市场信号，开放 REST API 与 MCP 接入。新用户免费试用：首次调用起 3 天内可查询全部 29 城；试用结束后深圳当前市场信号永久免费；订阅或购买点数包解锁全量。
+房哨兵提供中国21个主要城市的官方房产成交数据（一手/二手成交、库存、去化周期）与进攻/防守市场信号，开放 REST API 与 MCP 接入。新用户免费试用：首次调用起 3 天内可查询全部 30 城；试用结束后深圳当前市场信号永久免费；订阅或购买点数包解锁全量。
 
 ## Access
 
 - Product & subscription: https://housingsentinel.cn
 - Quick-start guide: https://www.housingsentinel.cn/guide
 - Web UI languages: 中文 / English / Français / Deutsch / Español / 日本語 / 한국어 (switcher in the top-right corner, or append `?lang=en|fr|de|es|ja|ko`)
-- Public, no-key endpoint: https://api.housingsentinel.cn/api/v1/cities/{city}/card — today's transactions and market phase for any of the 29 cities (no inventory values; 60s cache). Try it first.
+- Public, no-key endpoint: https://api.housingsentinel.cn/api/v1/cities/{city}/card — today's transactions and market phase for any of the 30 cities (no inventory values; 60s cache). Try it first.
 - REST API base: https://api.housingsentinel.cn/api/v1 (Bearer auth with `hs_live_...` key, generated at My -> AI Agent after login; free 3-day all-city trial starts on first call, no payment method required)
 - MCP server (Streamable HTTP): https://api.housingsentinel.cn/mcp (same Bearer auth; tools: list_cities, get_market_signal, get_metrics, get_history; all tools are read-only and idempotent; prompts: daily_brief, compare_cities; resources: housing://llms.txt, housing://thresholds)
 - MCP server card: https://api.housingsentinel.cn/.well-known/mcp/server-card.json
@@ -34,10 +34,10 @@
 
 ## Tiers & pricing
 
-- Free trial (trial): 3 days from first API call, all 29 cities, 10 req/min & 100 req/day, history limited to the last 30 days
+- Free trial (trial): 3 days from first API call, all 30 cities, 10 req/min & 100 req/day, history limited to the last 30 days
 - Free tier (free): after the trial, Shenzhen's current market signal stays available forever (list_cities / signals / signal), 10 req/min & 50 req/day
-- Credit pack (credits): ¥39 for 1,000 calls valid 30 days, all 29 cities, history limited to the last 90 days — for developers and agents trying a project
-- Subscription (paid): ¥299/year per city, ¥3,888/year for all 29 cities; full data and history, 60 req/min & 2,000 req/day
+- Credit pack (credits): ¥39 for 1,000 calls valid 30 days, all 30 cities, history limited to the last 90 days — for developers and agents trying a project
+- Subscription (paid): ¥299/year per city, ¥3,888/year for all 30 cities; full data and history, 60 req/min & 2,000 req/day
 - Institutional plan: 300 req/min & 20,000 req/day, all cities, multiple seats, custom contract — contact WeChat SheldonZhuang
 - Subscribe or buy credits at https://housingsentinel.cn/agent (My -> AI Agent after login); access is restored immediately after payment. 403/429 responses include `subscribeUrl` and `pricing` so an agent can relay the upgrade path to its user.
 
