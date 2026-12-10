@@ -1,8 +1,8 @@
 # Housing Sentinel（房哨兵）
 
-> Official daily housing-transaction data and offense/defense market signals for 22 major Chinese cities (Beijing, Shanghai, Shenzhen, Guangzhou, Dongguan, Foshan, Hangzhou, Nanjing, Suzhou, Wuxi, Xiamen, Fuzhou, Chongqing, Chengdu, Qingdao, Jinan, Yantai, Wuhan, Shijiazhuang, Xi’an, Kunming, Harbin). Signals are based on second-hand housing inventory absorption cycles: >=18 months = defense, 12-18 = watch, 8-12 = buy, <8 = strong buy.
+> Official daily housing-transaction data and offense/defense market signals for 23 major Chinese cities (Beijing, Shanghai, Shenzhen, Guangzhou, Dongguan, Foshan, Hangzhou, Nanjing, Suzhou, Wuxi, Jiaxing, Xiamen, Fuzhou, Chongqing, Chengdu, Qingdao, Jinan, Yantai, Wuhan, Shijiazhuang, Xi’an, Kunming, Harbin). Signals are based on second-hand housing inventory absorption cycles: >=18 months = defense, 12-18 = watch, 8-12 = buy, <8 = strong buy.
 
-房哨兵提供中国21个主要城市的官方房产成交数据（一手/二手成交、库存、去化周期）与进攻/防守市场信号，开放 REST API 与 MCP 接入。新用户免费试用：首次调用起 3 天内可查询全部 22 城；试用结束后深圳当前市场信号永久免费；订阅或购买点数包解锁全量。
+房哨兵提供中国21个主要城市的官方房产成交数据（一手/二手成交、库存、去化周期）与进攻/防守市场信号，开放 REST API 与 MCP 接入。新用户免费试用：首次调用起 3 天内可查询全部 23 城；试用结束后深圳当前市场信号永久免费；订阅或购买点数包解锁全量。
 
 ## Access
 
