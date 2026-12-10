@@ -37,7 +37,7 @@
 - Free trial (trial): 3 days from first API call, all 30 cities, 10 req/min & 100 req/day, history limited to the last 30 days
 - Free tier (free): after the trial, Shenzhen's current market signal stays available forever (list_cities / signals / signal), 10 req/min & 50 req/day
 - Credit pack (credits): ¥39 for 1,000 calls valid 30 days, all 30 cities, history limited to the last 90 days — for developers and agents trying a project
-- Subscription (paid): ¥299/year per city, ¥3,888/year for all 30 cities; full data and history, 60 req/min & 2,000 req/day
+- Subscription (paid): from ¥99/year per city (¥99/¥199/¥299 by data completeness; cities with no public data are not sold separately), ¥3,888/year for all 30 cities; full data and history, 60 req/min & 2,000 req/day
 - Institutional plan: 300 req/min & 20,000 req/day, all cities, multiple seats, custom contract — contact WeChat SheldonZhuang
 - Subscribe or buy credits at https://housingsentinel.cn/agent (My -> AI Agent after login); access is restored immediately after payment. 403/429 responses include `subscribeUrl` and `pricing` so an agent can relay the upgrade path to its user.
 

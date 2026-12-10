@@ -229,7 +229,7 @@ MCP server 1.3.0 在 4 个工具之外提供：
 | **免费层** | 试用结束后永久：深圳当前信号（`/cities` `/signals` `/cities/shenzhen/signal`、MCP `list_cities` / `get_market_signal`），10 次/分、50 次/天；`metrics` / `history` 返回 403（`FREE_TIER_LIMIT`） |
 | **点数包** | **¥39 / 1000 次 / 30 天**，全部 30 城，历史限最近 90 天；用完或到期回到免费层；不参与推荐返利 |
 | **公开端点** | `GET /api/v1/cities/{city}/card` 无需密钥：当日成交、当月累计、二手去化周期与市场档位（不含库存原值），60 秒缓存 |
-| **订阅价格** | 单城市 **¥299/年**，全国 30 城 **¥3888/年**（完整历史、60 次/分、2000 次/天）；订阅/点数包入口 [housingsentinel.cn/agent](https://housingsentinel.cn/agent)（登录后"我的 → 接入 AI Agent"），付款后密钥即刻生效；403/429 响应附 `subscribeUrl` 与 `pricing` |
+| **订阅价格** | 单城市 **¥99 起/年**（按数据完整度 ¥99/¥199/¥299），全国 30 城 **¥3888/年**（完整历史、60 次/分、2000 次/天）；订阅/点数包入口 [housingsentinel.cn/agent](https://housingsentinel.cn/agent)（登录后"我的 → 接入 AI Agent"），付款后密钥即刻生效；403/429 响应附 `subscribeUrl` 与 `pricing` |
 | **机构/企业版** | 更高限额（300 次/分钟、20000 次/天）、全部城市、多席位，线下签约；联系微信 `SheldonZhuang` |
 | 限流 | 订阅 60 次/分钟、2000 次/天；点数包 60 次/分钟；试用 10 次/分钟、100 次/天；免费层 10 次/分钟、50 次/天（按账号计，重置密钥不重置限额） |
 | 轮询建议 | 数据每日更新一次，**建议轮询间隔 ≥ 1 小时** |
