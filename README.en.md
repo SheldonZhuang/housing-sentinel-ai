@@ -71,7 +71,7 @@ Cities without absorption-cycle data fall back to a monthly-volume test (bull li
 
 ## Quick Start (3 Steps)
 
-1. **Log in**: at [housingsentinel.cn](https://housingsentinel.cn) or via the WeChat mini program "房哨兵" (subscribe to a single city at ¥299/year (approx. $42) or the nationwide plan at ¥3,288/year (approx. $459) to unlock all 29 cities; without a subscription you still get a free 3-day all-city trial, then Shenzhen’s current signal for free forever; credit pack ¥39 / 1,000 calls / 30 days)
+1. **Log in**: at [housingsentinel.cn](https://housingsentinel.cn) or via the WeChat mini program "房哨兵" (subscribe to a single city at ¥299/year (approx. $42) or the nationwide plan at ¥3,888/year (approx. $549) to unlock all 29 cities; without a subscription you still get a free 3-day all-city trial, then Shenzhen’s current signal for free forever; credit pack ¥39 / 1,000 calls / 30 days)
 2. **Get a key**: after logging in, go to **My → AI Agent**（我的→接入AI Agent） and generate an API key (`hs_live_...`)
 3. **Connect** (pick any option below):
 
@@ -226,7 +226,7 @@ Every file in [`recipes/`](./recipes) is copy-paste ready: Claude Code daily 08:
 | **Free tier** | After the trial, forever: Shenzhen’s current signal (`/cities`, `/signals`, `/cities/shenzhen/signal`; MCP `list_cities` / `get_market_signal`), 10 req/min & 50 req/day; `metrics` / `history` return 403 (`FREE_TIER_LIMIT`) |
 | **Credit pack** | **¥39 for 1,000 calls, valid 30 days**, all 29 cities, history limited to the last 90 days; falls back to the free tier when used up or expired; no referral rewards |
 | **Public endpoint** | `GET /api/v1/cities/{city}/card` needs no key: latest daily transactions, month-to-date totals, second-hand absorption cycle and market phase (no inventory values), 60 s cache |
-| **Pricing** | **¥299/year** per city, **¥3,288/year** for all 29 cities (full history, 60 req/min, 2,000 req/day); subscribe or buy credits at [housingsentinel.cn/agent](https://housingsentinel.cn/agent) (My → AI Agent after login); access is granted immediately; 403/429 responses include `subscribeUrl` and `pricing` |
+| **Pricing** | **¥299/year** per city, **¥3,888/year** for all 29 cities (full history, 60 req/min, 2,000 req/day); subscribe or buy credits at [housingsentinel.cn/agent](https://housingsentinel.cn/agent) (My → AI Agent after login); access is granted immediately; 403/429 responses include `subscribeUrl` and `pricing` |
 | **Institutional plan** | Higher limits (300 req/min, 20,000 req/day), all cities, multiple seats, custom contract; contact WeChat `SheldonZhuang` |
 | Rate limits | Subscribers: 60 req/min, 2,000 req/day; credit pack: 60 req/min; trial: 10 req/min, 100 req/day; free tier: 10 req/min, 50 req/day (per account — resetting the key does not reset quotas) |
 | Polling | Data updates once per day; **recommended polling interval ≥ 1 hour** |
@@ -238,7 +238,7 @@ The docs and example code in this repository are free to use for integrating wit
 ## FAQ
 
 **Q: Can I try it without subscribing?**
-Yes. Log in and generate an API key — you can query all 29 cities free for **3 days from your first call** (signals, metric series, and the last 30 days of raw data, at 10 req/min / 100 req/day), and Shenzhen’s current signal stays free forever afterwards. Without logging in you can call the public endpoint `GET /api/v1/cities/{city}/card`. Need more? Credit pack ¥39 / 1,000 calls / 30 days (all cities, 90-day history). You can also view each city's current-day/current-month figures free at [housingsentinel.cn](https://housingsentinel.cn). Subscribing to any city (¥299/year per city, approx. $42; nationwide plan ¥3,288/year, approx. $459) unlocks that city's full data and higher limits.
+Yes. Log in and generate an API key — you can query all 29 cities free for **3 days from your first call** (signals, metric series, and the last 30 days of raw data, at 10 req/min / 100 req/day), and Shenzhen’s current signal stays free forever afterwards. Without logging in you can call the public endpoint `GET /api/v1/cities/{city}/card`. Need more? Credit pack ¥39 / 1,000 calls / 30 days (all cities, 90-day history). You can also view each city's current-day/current-month figures free at [housingsentinel.cn](https://housingsentinel.cn). Subscribing to any city (¥299/year per city, approx. $42; nationwide plan ¥3,888/year, approx. $549) unlocks that city's full data and higher limits.
 
 **Q: What if my key leaks?**
 Log in, go to **My → AI Agent**（我的→接入AI Agent）, and click "Reset key". The old key is invalidated instantly — just update your agent config with the new one.
