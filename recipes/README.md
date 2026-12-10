@@ -1,6 +1,6 @@
 # 接入配方 / Integration recipes
 
-每个文件都可以直接复制使用。API Key（`hs_live_...`）在 [housingsentinel.cn/agent](https://housingsentinel.cn/agent) 生成，新用户 3 天全 23 城免费试用。中国大陆网络或国内平台（扣子、魔搭等）请把域名换成代理 `housingpi-proxy-anirmyfaea.cn-shanghai.fcapp.run`。
+每个文件都可以直接复制使用。API Key（`hs_live_...`）在 [housingsentinel.cn/agent](https://housingsentinel.cn/agent) 生成，新用户 3 天全 24 城免费试用。中国大陆网络或国内平台（扣子、魔搭等）请把域名换成代理 `housingpi-proxy-anirmyfaea.cn-shanghai.fcapp.run`。
 
 Each file is copy-paste ready. Get an API key (`hs_live_...`) at [housingsentinel.cn/agent](https://housingsentinel.cn/agent); new accounts get a free 3-day all-city trial.
 
