@@ -7,7 +7,7 @@ claude mcp add --transport http housing-sentinel https://api.housingsentinel.cn/
   --header "Authorization: Bearer hs_live_xxx"
 ```
 
-- API Key 在 [housingsentinel.cn/agent](https://housingsentinel.cn/agent)（我的 → 接入AI Agent）生成，新用户 3 天全 30 城免费试用。
+- API Key 在 [housingsentinel.cn/agent](https://housingsentinel.cn/agent)（我的 → 接入AI Agent）生成，新用户 3 天全 50 城免费试用。
 - 中国大陆网络连不上时，把地址换成国内代理 `https://housingpi-proxy-anirmyfaea.cn-shanghai.fcapp.run/mcp`。
 - 加 `--scope user` 可让所有项目共用这个服务器。
 

@@ -1,7 +1,7 @@
 {
   "name": "housing-sentinel-mcp",
   "version": "1.3.0",
-  "description": "stdio MCP bridge for Housing Sentinel (房哨兵): official housing data & offense/defense signals for 21 Chinese cities",
+  "description": "stdio MCP bridge for Housing Sentinel (房哨兵): official housing data & offense/defense signals for 50 Chinese cities",
   "mcpName": "cn.housingsentinel/housing-sentinel",
   "type": "module",
   "bin": {
