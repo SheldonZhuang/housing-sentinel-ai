@@ -1,6 +1,6 @@
 # housing-sentinel-mcp
 
-stdio MCP bridge for **Housing Sentinel（房哨兵）** — official daily housing-transaction data and offense/defense market signals for 50 major Chinese cities.
+stdio MCP bridge for **Housing Sentinel（房哨兵）** — official daily housing-transaction data and offense/defense market signals for 71 major Chinese cities.
 
 The process has no state of its own. It relays JSON-RPC messages between a local stdio MCP client and the remote Streamable HTTP server `https://api.housingsentinel.cn/mcp`. Use it with clients that only support stdio servers. Clients that support remote HTTP servers can connect directly (see the [repo README](https://github.com/SheldonZhuang/housing-sentinel-ai)).
 
