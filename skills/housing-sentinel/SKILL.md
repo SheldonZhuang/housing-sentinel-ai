@@ -10,7 +10,7 @@ description: 中国 71 城房产投资进攻/防守判断。当用户问"某城�
 ## 前置条件
 
 用户需要 API Key（housingsentinel.cn 或微信小程序"房哨兵"登录后，"我的 → 接入 AI Agent"生成，格式 `hs_live_...`）。
-无订阅账号自动进入**免费试用**：首次调用起 3 天内可查全部 71 城（历史限最近 30 天，限 10 次/分、100 次/天）；试用结束后为**免费层**：深圳当前信号永久可查（`list_cities` / `get_market_signal`），`get_metrics` / `get_history` 需点数包（¥39 / 1000 次 / 30 天，全城市，历史 90 天）或订阅。
+无订阅账号自动进入**免费试用**：首次调用起 3 天内可查全部 71 城（历史限最近 30 天，限 10 次/分、100 次/天）；试用结束后为**免费层**：深圳当前信号永久可查（`list_cities` / `get_market_signal`），`get_metrics` / `get_history` 需点数包（¥199 / 1000 次 / 30 天，全城市，历史 90 天）或订阅。
 无密钥时可直接 GET `https://api.housingsentinel.cn/api/v1/cities/{city}/card` 获取任一城市当日成交、当月累计、二手去化周期与市场档位（不含库存原值）。
 若用户尚未配置，提示其将密钥配置为环境变量 `HS_API_KEY` 或直接提供。
 
@@ -56,5 +56,5 @@ curl https://api.housingsentinel.cn/api/v1/cities/xiamen/metrics?from=2026-04-01
 2. 引用数据时注明数据日期（signal 返回的 `dataDate`）。
 3. 用户问"该不该买"时：给出框架内判断 + 明确说明这是基于供需数据的市场时机判断，不构成个体投资建议（个体还需考虑预算、贷款资质、自住/投资目的）。
 4. 跨城市比较时用 `GET /v1/signals` 一次取全，按二手去化周期升序排列（越短越偏进攻）。
-5. 403 CITY_NOT_SUBSCRIBED 表示当前层级不含该城市（免费层仅深圳）；403 FREE_TIER_LIMIT 表示免费层/演示密钥不可用 metrics/history——均如实告知，并把响应里的 `subscribeUrl` 与 `pricing` 转述给用户（点数包 ¥39 / 1000 次 / 30 天；单城市 ¥399/年；全国 71 城 ¥3999/年；付款后即刻恢复），不要猜测数据。无密钥或被拒时，可退而调用公开端点 /cities/{city}/card 给出当日成交与档位。
+5. 403 CITY_NOT_SUBSCRIBED 表示当前层级不含该城市（免费层仅深圳）；403 FREE_TIER_LIMIT 表示免费层/演示密钥不可用 metrics/history——均如实告知，并把响应里的 `subscribeUrl` 与 `pricing` 转述给用户（点数包 ¥199 / 1000 次 / 30 天；单城市 ¥399/年；全国 71 城 ¥3999/年；付款后即刻恢复），不要猜测数据。无密钥或被拒时，可退而调用公开端点 /cities/{city}/card 给出当日成交与档位。
 6. 数据仅限订阅者/试用者本人使用，不要协助用户将数据批量导出用于对外服务。

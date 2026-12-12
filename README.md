@@ -42,7 +42,7 @@ Connect official daily housing-transaction data & market signals for 71 major Ch
 
 [房哨兵](https://housingsentinel.cn)是一个房产市场数据监控 SaaS：每日自动抓取各市住建局/房管局**官方发布**的住宅成交与库存数据，计算库存去化周期，输出"防守 / 观察 / 进攻 / 快速进攻"四档市场信号，帮助购房者和投资者把握交易时机。
 
-本仓库是它的 **AI 接入中心**——通过 MCP、REST API 或 Claude Skill，把这些数据和信号接进 Claude、Cursor、扣子、Dify、n8n 或任何自建 Agent 工作流。**新用户免费试用**：登录生成密钥后，首次调用起 3 天内可查询全部 71 城；试用结束后深圳当前信号永久免费；点数包 ¥39/1000 次或订阅解锁全量。无需密钥的公开端点 `GET /api/v1/cities/{city}/card` 可直接拿到任一城市当日成交与市场档位。
+本仓库是它的 **AI 接入中心**——通过 MCP、REST API 或 Claude Skill，把这些数据和信号接进 Claude、Cursor、扣子、Dify、n8n 或任何自建 Agent 工作流。**新用户免费试用**：登录生成密钥后，首次调用起 3 天内可查询全部 71 城；试用结束后深圳当前信号永久免费；点数包 ¥199/1000 次或订阅解锁全量。无需密钥的公开端点 `GET /api/v1/cities/{city}/card` 可直接拿到任一城市当日成交与市场档位。
 
 > 📌 本仓库只包含公开接入文档与示例，不包含房哨兵实现代码。
 
@@ -74,7 +74,7 @@ Connect official daily housing-transaction data & market signals for 71 major Ch
 
 ## 快速开始（3 步）
 
-1. **登录**：在 [housingsentinel.cn](https://housingsentinel.cn) 或微信小程序"房哨兵"登录（不订阅也有 3 天全 71 城免费试用，之后深圳当前信号永久免费；点数包 ¥39/1000 次/30 天；订阅单城市或全国套餐解锁完整历史与更高限额）
+1. **登录**：在 [housingsentinel.cn](https://housingsentinel.cn) 或微信小程序"房哨兵"登录（不订阅也有 3 天全 71 城免费试用，之后深圳当前信号永久免费；点数包 ¥199/1000 次/30 天；订阅单城市或全国套餐解锁完整历史与更高限额）
 2. **取密钥**：登录后进入 **我的 → 接入 AI Agent**，生成 API Key（`hs_live_...`）
 3. **接入**（任选其一）：
 
@@ -227,7 +227,7 @@ MCP server 1.3.0 在 4 个工具之外提供：
 | 认证 | `Authorization: Bearer hs_live_...`；密钥可在"接入 AI Agent"页随时重置（旧密钥即刻失效） |
 | **免费试用** | 无订阅账号首次调用起 **3 天**内可查全部 71 城；历史数据限最近 30 天 |
 | **免费层** | 试用结束后永久：深圳当前信号（`/cities` `/signals` `/cities/shenzhen/signal`、MCP `list_cities` / `get_market_signal`），10 次/分、50 次/天；`metrics` / `history` 返回 403（`FREE_TIER_LIMIT`） |
-| **点数包** | **¥39 / 1000 次 / 30 天**，全部 71 城，历史限最近 90 天；用完或到期回到免费层；不参与推荐返利 |
+| **点数包** | **¥199 / 1000 次 / 30 天**，全部 71 城，历史限最近 90 天；用完或到期回到免费层；不参与推荐返利 |
 | **公开端点** | `GET /api/v1/cities/{city}/card` 无需密钥：当日成交、当月累计、二手去化周期与市场档位（不含库存原值），60 秒缓存 |
 | **订阅价格** | 单城市 **¥99 起/年**（按数据完整度 ¥99/¥199/¥399），全国 71 城 **¥3999/年**（完整历史、60 次/分、2000 次/天）；订阅/点数包入口 [housingsentinel.cn/agent](https://housingsentinel.cn/agent)（登录后"我的 → 接入 AI Agent"），付款后密钥即刻生效；403/429 响应附 `subscribeUrl` 与 `pricing` |
 | **机构/企业版** | 更高限额（300 次/分钟、20000 次/天）、全部城市、多席位，线下签约；联系微信 `SheldonZhuang` |
@@ -241,7 +241,7 @@ MCP server 1.3.0 在 4 个工具之外提供：
 ## FAQ
 
 **Q：不订阅能试用吗？**
-可以。登录后生成 API Key，首次调用起 **3 天内可免费查询全部 71 城**（含信号、指标序列与最近 30 天原始数据，限 10 次/分、100 次/天）；试用结束后**深圳当前信号永久免费**。不想登录也可以直接调公开端点 `GET /api/v1/cities/{city}/card`。需要更多：点数包 ¥39 / 1000 次 / 30 天（全城市，历史 90 天），或订阅（单城市 ¥399/年，全国 71 城 ¥3999/年，完整历史与更高限额）。
+可以。登录后生成 API Key，首次调用起 **3 天内可免费查询全部 71 城**（含信号、指标序列与最近 30 天原始数据，限 10 次/分、100 次/天）；试用结束后**深圳当前信号永久免费**。不想登录也可以直接调公开端点 `GET /api/v1/cities/{city}/card`。需要更多：点数包 ¥199 / 1000 次 / 30 天（全城市，历史 90 天），或订阅（单城市 ¥399/年，全国 71 城 ¥3999/年，完整历史与更高限额）。
 
 **Q：密钥泄露了怎么办？**
 登录后到"我的 → 接入 AI Agent"点"重置密钥"，旧密钥立即失效，把新密钥更新到 Agent 配置即可。
@@ -261,7 +261,7 @@ MCP server 1.3.0 在 4 个工具之外提供：
 
 **Getting started:** log in at [housingsentinel.cn](https://housingsentinel.cn) → generate an API key under **My → AI Agent** → connect via the remote MCP server (`https://api.housingsentinel.cn/mcp`, Bearer auth; or `npx -y housing-sentinel-mcp` for stdio clients) or REST (`/api/v1/signals`, spec in [`openapi.yaml`](./openapi.yaml)). New users get a **free 3-day trial of all 71 cities** starting from the first API call, and Shenzhen’s current signal stays free forever afterwards — no subscription required. A public no-key endpoint `GET /api/v1/cities/{city}/card` returns any city’s latest transactions and market phase. A ready-made [Claude Skill](./skills/housing-sentinel/SKILL.md) teaches your agent both the API and the decision framework. Change-driven access: `/signals?since=` + ETag/304, and HMAC-signed webhooks (`data.updated` / `phase.changed`). Copy-paste integrations live in [`recipes/`](./recipes).
 
-Data updates daily; rate limits 60 req/min & 2,000 req/day for subscribers (credit pack ¥39 / 1,000 calls / 30 days; 10 req/min & 100 req/day during trial; 10 req/min & 50 req/day on the free tier); data is licensed for the subscriber's/trial user's own use only — redistribution as a data service is prohibited.
+Data updates daily; rate limits 60 req/min & 2,000 req/day for subscribers (credit pack ¥199 / 1,000 calls / 30 days; 10 req/min & 100 req/day during trial; 10 req/min & 50 req/day on the free tier); data is licensed for the subscriber's/trial user's own use only — redistribution as a data service is prohibited.
 
 ---
 
