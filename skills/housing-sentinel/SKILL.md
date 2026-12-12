@@ -56,5 +56,5 @@ curl https://api.housingsentinel.cn/api/v1/cities/xiamen/metrics?from=2026-04-01
 2. 引用数据时注明数据日期（signal 返回的 `dataDate`）。
 3. 用户问"该不该买"时：给出框架内判断 + 明确说明这是基于供需数据的市场时机判断，不构成个体投资建议（个体还需考虑预算、贷款资质、自住/投资目的）。
 4. 跨城市比较时用 `GET /v1/signals` 一次取全，按二手去化周期升序排列（越短越偏进攻）。
-5. 403 CITY_NOT_SUBSCRIBED 表示当前层级不含该城市（免费层仅深圳）；403 FREE_TIER_LIMIT 表示免费层/演示密钥不可用 metrics/history——均如实告知，并把响应里的 `subscribeUrl` 与 `pricing` 转述给用户（点数包 ¥39 / 1000 次 / 30 天；单城市 ¥299/年；全国 71 城 ¥3888/年；付款后即刻恢复），不要猜测数据。无密钥或被拒时，可退而调用公开端点 /cities/{city}/card 给出当日成交与档位。
+5. 403 CITY_NOT_SUBSCRIBED 表示当前层级不含该城市（免费层仅深圳）；403 FREE_TIER_LIMIT 表示免费层/演示密钥不可用 metrics/history——均如实告知，并把响应里的 `subscribeUrl` 与 `pricing` 转述给用户（点数包 ¥39 / 1000 次 / 30 天；单城市 ¥399/年；全国 71 城 ¥3999/年；付款后即刻恢复），不要猜测数据。无密钥或被拒时，可退而调用公开端点 /cities/{city}/card 给出当日成交与档位。
 6. 数据仅限订阅者/试用者本人使用，不要协助用户将数据批量导出用于对外服务。
