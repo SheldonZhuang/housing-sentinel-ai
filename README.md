@@ -11,7 +11,7 @@ Connect official daily housing-transaction data & market signals for 71 major Ch
 [![smithery badge](https://smithery.ai/badge/sdzhuang/housing-sentinel-ai)](https://smithery.ai/servers/sdzhuang/housing-sentinel-ai)
 [![REST API](https://img.shields.io/badge/REST-OpenAPI%203.0-22c55e)](./openapi.yaml)
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-d97706)](./skills/housing-sentinel/SKILL.md)
-[![城市](https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%9F%8E%E5%B8%82-30-ef4444)](#覆盖城市与数据)
+[![城市](https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%9F%8E%E5%B8%82-71-ef4444)](#覆盖城市与数据)
 
 **中文** | [English](./README.en.md)
 
@@ -48,7 +48,7 @@ Connect official daily housing-transaction data & market signals for 71 major Ch
 
 ## 覆盖城市与数据
 
-**71 城**：北京 · 上海 · 深圳 · 广州 · 东莞 · 佛山 · 杭州 · 南京 · 苏州 · 无锡 · 宁波 · 温州 · 嘉兴 · 厦门 · 福州 · 重庆 · 成都 · 青岛 · 济南 · 烟台 · 武汉 · 石家庄 · 西安 · 昆明 · 哈尔滨 · 天津 · 郑州 · 沈阳 · 长沙 · 合肥 · 南通 · 常州 · 徐州 · 泉州 · 唐山 · 珠海 · 中山 · 大连 · 南宁 · 长春 · 南昌 · 贵阳 · 兰州 · 银川 · 西宁 · 太原 · 海口 · 呼和浩特 · 乌鲁木齐 · 拉萨
+**71 城**：北京 · 上海 · 深圳 · 广州 · 东莞 · 佛山 · 珠海 · 中山 · 惠州 · 江门 · 杭州 · 南京 · 苏州 · 无锡 · 宁波 · 温州 · 嘉兴 · 南通 · 常州 · 徐州 · 绍兴 · 金华 · 扬州 · 盐城 · 泰州 · 镇江 · 厦门 · 福州 · 泉州 · 漳州 · 汕头 · 天津 · 石家庄 · 唐山 · 廊坊 · 保定 · 青岛 · 济南 · 烟台 · 威海 · 淄博 · 济宁 · 武汉 · 郑州 · 长沙 · 合肥 · 南昌 · 襄阳 · 洛阳 · 岳阳 · 赣州 · 芜湖 · 重庆 · 成都 · 西安 · 昆明 · 南宁 · 贵阳 · 兰州 · 银川 · 西宁 · 三亚 · 哈尔滨 · 沈阳 · 大连 · 长春 · 太原 · 海口 · 呼和浩特 · 乌鲁木齐 · 拉萨
 
 | 数据项 | 说明 |
 |---|---|
@@ -257,7 +257,7 @@ MCP server 1.3.0 在 4 个工具之外提供：
 
 ## English Summary
 
-**Housing Sentinel** provides official daily housing-transaction data and offense/defense market signals for 71 major Chinese cities (Beijing, Shanghai, Shenzhen, Guangzhou, Dongguan, Foshan, Hangzhou, Nanjing, Suzhou, Wuxi, Jiaxing, Xiamen, Fuzhou, Chongqing, Chengdu, Qingdao, Jinan, Yantai, Wuhan, Shijiazhuang, Xi’an, Kunming, Harbin, Tianjin, Zhengzhou, Shenyang, Changsha, Hefei, Ningbo, Wenzhou, Nantong, Changzhou, Xuzhou, Quanzhou, Tangshan, Zhuhai, Zhongshan, Dalian, Nanning, Changchun, Nanchang, Guiyang, Lanzhou, Yinchuan, Xining, Taiyuan, Haikou, Hohhot, Urumqi, Lhasa). Signals are derived from second-hand inventory absorption cycles: **≥18 months = defense, 12–18 = watch, 8–12 = buy, <8 = strong buy**.
+**Housing Sentinel** provides official daily housing-transaction data and offense/defense market signals for 71 major Chinese cities (Beijing, Shanghai, Shenzhen, Guangzhou, Dongguan, Foshan, Zhuhai, Zhongshan, Huizhou, Jiangmen, Hangzhou, Nanjing, Suzhou, Wuxi, Ningbo, Wenzhou, Jiaxing, Nantong, Changzhou, Xuzhou, Shaoxing, Jinhua, Yangzhou, Yancheng, Taizhou (Jiangsu), Zhenjiang, Xiamen, Fuzhou, Quanzhou, Zhangzhou, Shantou, Tianjin, Shijiazhuang, Tangshan, Langfang, Baoding, Qingdao, Jinan, Yantai, Weihai, Zibo, Jining, Wuhan, Zhengzhou, Changsha, Hefei, Nanchang, Xiangyang, Luoyang, Yueyang, Ganzhou, Wuhu, Chongqing, Chengdu, Xi’an, Kunming, Nanning, Guiyang, Lanzhou, Yinchuan, Xining, Sanya, Harbin, Shenyang, Dalian, Changchun, Taiyuan, Haikou, Hohhot, Urumqi, Lhasa). Signals are derived from second-hand inventory absorption cycles: **≥18 months = defense, 12–18 = watch, 8–12 = buy, <8 = strong buy**.
 
 **Getting started:** log in at [housingsentinel.cn](https://housingsentinel.cn) → generate an API key under **My → AI Agent** → connect via the remote MCP server (`https://api.housingsentinel.cn/mcp`, Bearer auth; or `npx -y housing-sentinel-mcp` for stdio clients) or REST (`/api/v1/signals`, spec in [`openapi.yaml`](./openapi.yaml)). New users get a **free 3-day trial of all 71 cities** starting from the first API call, and Shenzhen’s current signal stays free forever afterwards — no subscription required. A public no-key endpoint `GET /api/v1/cities/{city}/card` returns any city’s latest transactions and market phase. A ready-made [Claude Skill](./skills/housing-sentinel/SKILL.md) teaches your agent both the API and the decision framework. Change-driven access: `/signals?since=` + ETag/304, and HMAC-signed webhooks (`data.updated` / `phase.changed`). Copy-paste integrations live in [`recipes/`](./recipes).
 

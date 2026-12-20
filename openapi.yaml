@@ -3,7 +3,7 @@ info:
   title: Housing Sentinel Open API（房哨兵开放API）
   version: "1.3"
   description: |
-    中国50个主要城市官方房产成交数据与进攻/防守市场信号。
+    中国71个主要城市官方房产成交数据与进攻/防守市场信号。
     登录 housingsentinel.cn「我的→接入AI Agent」即可生成 API Key。
     账号层级：
     - 免费试用（trial）：首次调用起 3 天内可查询全部 71 城（限10次/分、100次/天，历史最近30天）；
@@ -536,6 +536,35 @@ components:
           - hohhot
           - urumqi
           - lhasa
+          - huizhou
+          - weihai
+          - rizhao
+          - linyi
+          - jiangmen
+          - shaoxing
+          - taizhou
+          - jinhua
+          - yangzhou
+          - yancheng
+          - taizhoujs
+          - zhenjiang
+          - wuhu
+          - langfang
+          - baoding
+          - zhangzhou
+          - sanya
+          - shantou
+          - weifang
+          - zibo
+          - jining
+          - luoyang
+          - xiangyang
+          - yichang
+          - changde
+          - yueyang
+          - ganzhou
+          - ordos
+          - yulin
       description: 城市代码（拼音全拼）
     IfNoneMatch:
       name: If-None-Match
@@ -566,7 +595,7 @@ components:
         - trial
         - free
         - public-demo
-      description: 账号层级：institution 机构版 / paid 订阅 / credits 点数包 / trial 3天试用（全50城）/ free 免费层（深圳信号永久）/ public-demo 公共演示密钥
+      description: 账号层级：institution 机构版 / paid 订阅 / credits 点数包 / trial 3天试用（全71城）/ free 免费层（深圳信号永久）/ public-demo 公共演示密钥
     Thresholds:
       type: object
       properties:

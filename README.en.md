@@ -9,7 +9,7 @@
 [![smithery badge](https://smithery.ai/badge/sdzhuang/housing-sentinel-ai)](https://smithery.ai/servers/sdzhuang/housing-sentinel-ai)
 [![REST API](https://img.shields.io/badge/REST-OpenAPI%203.0-22c55e)](./openapi.yaml)
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-d97706)](./skills/housing-sentinel/SKILL.md)
-[![城市](https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%9F%8E%E5%B8%82-30-ef4444)](#cities--data-coverage)
+[![城市](https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E5%9F%8E%E5%B8%82-71-ef4444)](#cities--data-coverage)
 
 [中文](./README.md) | **English**
 
@@ -45,7 +45,7 @@ This repository is its **AI Integration Hub**: connect the data and signals to C
 
 ## Cities & Data Coverage
 
-**71 cities**: Beijing · Shanghai · Shenzhen · Guangzhou · Dongguan · Foshan · Hangzhou · Nanjing · Suzhou · Wuxi · Ningbo · Wenzhou · Jiaxing · Xiamen · Fuzhou · Chongqing · Chengdu · Qingdao · Jinan · Yantai · Wuhan · Shijiazhuang · Xi’an · Kunming · Harbin · Tianjin · Zhengzhou · Shenyang · Changsha · Hefei · Nantong · Changzhou · Xuzhou · Quanzhou · Tangshan · Zhuhai · Zhongshan · Dalian · Nanning · Changchun · Nanchang · Guiyang · Lanzhou · Yinchuan · Xining · Taiyuan · Haikou · Hohhot · Urumqi · Lhasa
+**71 cities**: Beijing · Shanghai · Shenzhen · Guangzhou · Dongguan · Foshan · Zhuhai · Zhongshan · Huizhou · Jiangmen · Hangzhou · Nanjing · Suzhou · Wuxi · Ningbo · Wenzhou · Jiaxing · Nantong · Changzhou · Xuzhou · Shaoxing · Jinhua · Yangzhou · Yancheng · Taizhou (Jiangsu) · Zhenjiang · Xiamen · Fuzhou · Quanzhou · Zhangzhou · Shantou · Tianjin · Shijiazhuang · Tangshan · Langfang · Baoding · Qingdao · Jinan · Yantai · Weihai · Zibo · Jining · Wuhan · Zhengzhou · Changsha · Hefei · Nanchang · Xiangyang · Luoyang · Yueyang · Ganzhou · Wuhu · Chongqing · Chengdu · Xi’an · Kunming · Nanning · Guiyang · Lanzhou · Yinchuan · Xining · Sanya · Harbin · Shenyang · Dalian · Changchun · Taiyuan · Haikou · Hohhot · Urumqi · Lhasa
 
 | Data | Notes |
 |---|---|
