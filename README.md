@@ -194,7 +194,7 @@ MCP server 1.3.0 在 4 个工具之外提供：
 |---|---|---|
 | Prompt | `daily_brief` | 每日房市简报；参数 `cities` 可选，逗号分隔 |
 | Prompt | `compare_cities` | 多城市对比；参数 `cities` |
-| Resource | `housing://llms.txt` | 接入说明（与 [llms.txt](./llms.txt) 相同） |
+| Resource | `housing://llms.txt` | 接入说明（与 [llms.txt](./llms.txt) 相同；完整 API 参考见 [llms-full.txt](./llms-full.txt)） |
 | Resource | `housing://thresholds` | 各城市判档阈值（JSON） |
 
 ## npm stdio 包

@@ -193,7 +193,7 @@ MCP server 1.3.0 also exposes the following alongside its 4 tools:
 |---|---|---|
 | Prompt | `daily_brief` | Daily housing brief; optional `cities`, comma-separated |
 | Prompt | `compare_cities` | Compare cities; argument `cities` |
-| Resource | `housing://llms.txt` | Integration notes (same as [llms.txt](./llms.txt)) |
+| Resource | `housing://llms.txt` | Integration notes (same as [llms.txt](./llms.txt); full API reference in [llms-full.txt](./llms-full.txt)) |
 | Resource | `housing://thresholds` | Per-city phase thresholds (JSON) |
 
 ## npm stdio Package

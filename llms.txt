@@ -7,6 +7,7 @@
 ## Access
 
 - Product & subscription: https://housingsentinel.cn
+- Full API reference (request/response shapes, tiers, errors, webhooks, MCP): https://www.housingsentinel.cn/llms-full.txt
 - Quick-start guide: https://www.housingsentinel.cn/guide
 - Web UI languages: 中文 / English / Français / Deutsch / Español / 日本語 / 한국어 (switcher in the top-right corner, or append `?lang=en|fr|de|es|ja|ko`)
 - Public, no-key endpoint: https://api.housingsentinel.cn/api/v1/cities/{city}/card — today's transactions and market phase for any of the 71 cities (no inventory values; 60s cache). Try it first.

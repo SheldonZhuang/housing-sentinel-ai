@@ -1,0 +1,348 @@
+# Housing Sentinel（房哨兵）— Full API Reference
+
+> Complete, accurate API reference for AI agents and developers.
+> Site: https://www.housingsentinel.cn · API base: https://api.housingsentinel.cn/api/v1
+> MCP (Streamable HTTP): https://api.housingsentinel.cn/mcp
+> OpenAPI 3.0 spec: https://www.housingsentinel.cn/openapi.yaml
+> Short summary: https://www.housingsentinel.cn/llms.txt
+> Coverage: 71 active Chinese cities, updated daily from official municipal housing-authority data.
+
+This file is the long-form companion to `llms.txt`: request/response shapes, tiers and limits, error codes, webhook signatures, MCP tools and data-methodology notes. When a number or schema here disagrees with `openapi.yaml`, trust `openapi.yaml` (generated from the server code).
+
+---
+
+## 1. Authentication
+
+- Header: `Authorization: Bearer hs_live_xxxxxxxx` (generate at https://housingsentinel.cn/agent after login: 我的 → 接入 AI Agent).
+- MCP additionally accepts `hs-api-key: hs_live_...` and `?apiKey=hs_live_...` (for gateways such as Smithery; query keys are redacted from logs).
+- One key per account; resetting the key invalidates the old one immediately.
+- The public card endpoint needs **no key** (see §3.1).
+- Mainland-China network note: if `api.housingsentinel.cn` is unreachable, use the Aliyun FC proxy base `https://housingpi-proxy-anirmyfaea.cn-shanghai.fcapp.run` with the same paths (`/api/v1/...`, `/mcp`, `/.well-known/mcp/server-card.json`).
+
+---
+
+## 2. Tiers, rate limits and pricing
+
+| Tier | Who | Cities | Rate limit | History depth | Scope |
+|------|-----|--------|-----------|---------------|-------|
+| `trial` | New key, 3 days from the first API call | All 71 | 10/min · 100/day | Last 30 days | full |
+| `free` | After the trial ends | Shenzhen current signal only | 10/min · 50/day | — | signal |
+| `credits` | Bought an API credit pack | All 71 | 60/min · 2,000/day, and 1 call = 1 credit (1,000 calls total) | Last 90 days | full |
+| `paid` | Active subscription | Subscribed city, or all 71 with the national plan | 60/min · 2,000/day | Full | full |
+| `institution` | Offline contract | All 71 | 300/min · 20,000/day | Full | full |
+| `public-demo` | Shared demo key on third-party platforms | Shenzhen current signal only | 30/min · 3,000/day (shared) | — | signal |
+
+- `signal` scope allows `list_cities` / `/cities`, `/signals`, `/cities/{city}/signal` only. `metrics`, `history` and webhooks return `403 FREE_TIER_LIMIT` on `free` / `public-demo`.
+- Trial starts on the **first authenticated call**; no payment method required. After expiry the key falls back to `free` (Shenzhen signal forever).
+- Credits: 1 credit is deducted per successful request; when credits run out or expire (30 days), the key falls back to `free`. The remaining balance is returned in `credits` on `/cities` and `/signals` and in the `X-HS-Credits-Remaining` response header.
+- Rate-limit headers on every authenticated response: `X-RateLimit-Limit` (per minute), `X-RateLimit-Remaining`, `X-HS-Tier`. On `429` the response includes `Retry-After` (seconds).
+
+**Pricing (CNY unless noted):**
+- Single-city yearly subscription: **¥99 / ¥199 / ¥399** per year depending on the city's data completeness (tiers C / B / A; USD $15 / $30 / $60).
+- National plan: **¥3,999 / year** for all 71 cities (USD $599).
+- API credit pack: **¥199** for 1,000 calls, valid 30 days, all 71 cities, 90-day history (USD $30).
+- Cities with no usable public data (tier D: Taiyuan, Haikou, Hohhot, Urumqi, Lhasa) are free to view and are not sold separately; they are included in the national plan.
+- Institutional plan: contact WeChat `SheldonZhuang`.
+- Purchase / subscribe: https://housingsentinel.cn/agent — access is restored immediately after payment.
+
+---
+
+## 3. REST API
+
+Base URL: `https://api.housingsentinel.cn/api/v1`. All responses are JSON with `success: true|false`.
+
+### 3.1 GET /cities/{city}/card — public, no key
+
+Latest daily transactions, month-to-date totals, second-hand absorption cycle and market phase. Does **not** include raw inventory values (paid field). Cached 60 seconds. Any of the 71 active city codes works.
+
+**Response:**
+```json
+{
+  "success": true,
+  "cityCode": "shenzhen",
+  "city": "深圳",
+  "appName": "深房哨兵",
+  "firstHandPeriod": "daily",
+  "date": "2026-12-19",
+  "firstHandSubscription": 26,
+  "firstHandTransaction": 17,
+  "secondHandTransaction": 55,
+  "prev": { "date": "2026-12-18", "firstHandTransaction": 120, "secondHandTransaction": 180 },
+  "month": {
+    "yearMonth": "2026-12",
+    "passedDays": 19,
+    "totalDaysInMonth": 31,
+    "firstHandTotal": 2100,
+    "secondHandTotal": 3800
+  },
+  "secondHandRef": { "value": 5200, "refYearMonth": "2026-11", "isSnapshot": true },
+  "secondHandCycle": 12.3,
+  "phase": "观察期",
+  "phaseSource": "cycle",
+  "thresholds": { "cycleDefense": 18, "cycleWatch": 12, "cycleBuy": 8, "monthlyBullLine": 5000, "monthlyBoomLine": 8000 },
+  "subscribeUrl": "https://housingsentinel.cn/agent",
+  "docs": "https://www.housingsentinel.cn/llms.txt",
+  "generatedAt": "2026-12-20T07:05:12.000Z"
+}
+```
+Notes:
+- `firstHandPeriod: "monthly"` (Chengdu, Chongqing): the latest record is a month-end snapshot, not a single day.
+- `phaseSource`: `cycle` (absorption cycle decided) · `volume` (transaction volume fallback) · `none` (insufficient data).
+- `404 CITY_NOT_FOUND` for unknown or inactive cities; `404 NO_DATA` if the city has no records yet.
+
+### 3.2 GET /signals — all accessible city signals (primary endpoint)
+
+**Query parameters:**
+- `since` (optional, ISO 8601): only return cities whose data changed after this time. Use the `nextSince` from the previous response. Invalid values → `400 BAD_SINCE`.
+- Header `If-None-Match` (optional): send the previous `ETag`. If nothing changed → `304 Not Modified` with no body (a 304 still counts toward the rate limit).
+
+**Response:**
+```json
+{
+  "success": true,
+  "generatedAt": "2026-12-20T07:06:00.000Z",
+  "tier": "trial",
+  "scope": "full",
+  "trialEndsAt": "2026-12-23T07:06:00.000Z",
+  "tierNote": "免费试用中（首次调用起 3 天）：…",
+  "subscribeUrl": "https://housingsentinel.cn/agent",
+  "pricing": "单城市 ¥99 起/年…",
+  "since": "2026-12-19T07:00:00.000Z",
+  "changedSince": ["shenzhen", "hangzhou"],
+  "nextSince": "2026-12-20T07:05:12.000Z",
+  "cities": [
+    {
+      "cityCode": "shenzhen",
+      "city": "深圳",
+      "dataDate": "2026-12-19",
+      "phase": "观察期",
+      "phaseSource": "cycle",
+      "firstHand": {
+        "inventoryCycle": 7.1,
+        "inventory": 20641,
+        "avgMonthly": 2907,
+        "monthTotal": 2100,
+        "refYearMonth": "2026-12",
+        "isMonthlySnapshot": false
+      },
+      "secondHand": {
+        "inventoryCycle": 12.3,
+        "inventory": 63960,
+        "avgMonthly": 5200,
+        "monthTotal": 3800,
+        "refYearMonth": "2026-11",
+        "isMonthlySnapshot": true
+      },
+      "month": { "yearMonth": "2026-12", "passedDays": 19, "totalDaysInMonth": 31 },
+      "thresholds": { "cycleDefense": 18, "cycleWatch": 12, "cycleBuy": 8, "monthlyBullLine": 5000, "monthlyBoomLine": 8000 },
+      "updatedAt": "2026-12-20T07:05:12.000Z"
+    }
+  ]
+}
+```
+- `since` / `changedSince` / `nextSince` are present only when `since` is supplied. When nothing changed, `changedSince` is `[]` and `nextSince` equals `since`.
+- `secondHand.interrupted: true` appears when a city's second-hand source has stopped publishing (e.g. Wuxi): `avgMonthly` / `inventoryCycle` are `null` and `phase` is `"数据不足"` instead of a stale signal.
+- `tierNote` is returned for non-paid tiers; `paid` returns `upgradeNote` only when relevant. `credits` adds `credits: { remaining, expiresAt }`.
+- `firstHand.inventoryCycle` is always `null` for monthly cities (Chengdu, Chongqing) because their "inventory" is monthly approved units, not sellable stock.
+
+### 3.3 GET /cities — accessible cities and thresholds
+
+```json
+{
+  "success": true,
+  "tier": "paid",
+  "scope": "full",
+  "cities": [
+    { "cityCode": "shenzhen", "city": "深圳", "thresholds": { "cycleDefense": 18, "cycleWatch": 12, "cycleBuy": 8, "monthlyBullLine": 5000, "monthlyBoomLine": 8000 }, "dataUpdateNote": "数据每日更新一次（各城市更新时间为北京时间 07:00-23:59 不等），建议轮询间隔≥1小时" }
+  ]
+}
+```
+
+### 3.4 GET /cities/{city}/signal — one city
+
+Returns the same object as one element of `/signals.cities` wrapped in `{ success: true, ... }`. Supports `If-None-Match` → `304`. `403 CITY_NOT_SUBSCRIBED` if the city is outside the current tier's scope; `404 NO_DATA` if the city has no data.
+
+### 3.5 GET /cities/{city}/metrics — daily indicator series (full scope)
+
+| Parameter | In | Notes |
+|-----------|----|-------|
+| `city` | path | City code |
+| `from` | query | `YYYY-MM-DD`; default `to` minus 90 days |
+| `to` | query | `YYYY-MM-DD`; default today |
+
+- Maximum span: 366 days (`400 RANGE_TOO_LARGE`).
+- History clamp (silent): `trial` can only reach back 30 days; `credits` 90 days.
+- Invalid dates → `400 BAD_DATE`; `from > to` → `400 BAD_RANGE`.
+
+```json
+{
+  "success": true,
+  "cityCode": "shenzhen",
+  "from": "2026-09-21",
+  "to": "2026-12-20",
+  "metrics": [
+    {
+      "date": "2026-12-19",
+      "firstHandCycle": 7.1,
+      "secondHandCycle": 12.3,
+      "firstHandInventory": 20641,
+      "secondHandInventory": 63960,
+      "firstHandAvgMonthly": 2907,
+      "secondHandAvgMonthly": 5200
+    }
+  ]
+}
+```
+
+### 3.6 GET /cities/{city}/history — raw daily rows (full scope)
+
+Same `from` / `to` parameters; default 90 days, maximum span 3,660 days, at most **400 rows** (the latest rows in range are returned). History clamp: `trial` 30 days, `credits` 90 days.
+
+```json
+{
+  "success": true,
+  "cityCode": "shenzhen",
+  "from": "2026-09-21",
+  "to": "2026-12-20",
+  "count": 91,
+  "data": [
+    {
+      "date": "2026-12-19",
+      "firstHandSubscription": 26,
+      "firstHandTransaction": 17,
+      "firstHandInventory": 20641,
+      "secondHandTransaction": 55,
+      "secondHandInventory": 63960
+    }
+  ]
+}
+```
+A `null` field means the city's official source does not publish that metric (e.g. new-home subscriptions in Shanghai/Guangzhou/Suzhou), not that the collector missed it.
+
+### 3.7 Webhooks (full scope)
+
+Server-side push when a city gets new data or changes market phase. Available on `trial`, `credits`, `paid` and `institution`; `free` / `public-demo` get `403 FREE_TIER_LIMIT`.
+
+| Method & path | Purpose |
+|---------------|---------|
+| `POST /webhooks` | Register: body `{ "url": "https://...", "cities": ["shenzhen"], "events": ["data.updated", "phase.changed"] }` (`cities` omitted = all accessible; `events` omitted = both). Returns `201 { success, webhook, secret, note }` — `secret` is shown **once**. |
+| `GET /webhooks` | List this account's webhooks (no secrets). |
+| `DELETE /webhooks/{id}` | Delete a webhook. |
+| `POST /webhooks/{id}/test` | Send an immediate `ping`; a successful test reactivates a disabled webhook. |
+
+Rules:
+- `url` must be `https`, no private/loopback/link-local hosts, no embedded credentials (`400 BAD_URL`).
+- Maximum 5 webhooks per account (`400 TOO_MANY_WEBHOOKS`).
+- Checked every ~5 minutes. Delivery must return any `2xx` within 5 seconds; redirects are not followed. 10 consecutive failures disable the webhook (`active: false`). Push stops when the subscription/trial expires.
+
+**Delivery request:**
+- Headers: `X-HS-Event` (`data.updated` | `phase.changed` | `ping`), `X-HS-Delivery` (event id), `X-HS-Signature: t=<unix seconds>,v1=<hex>`.
+- Body: `{ "id": "evt_...", "event": "phase.changed", "createdAt": "...", "cityCode": "shenzhen", "previousPhase": "观察期", "phase": "进攻/买入期", "signal": { ...CitySignal } }`. A `ping` body contains only `id`, `event`, `createdAt`, `webhookId`.
+
+**Signature verification:**
+```
+v1 = HMAC-SHA256(secret, "<t>.<raw request body>")   // hex; use the raw bytes, not re-serialized JSON
+```
+Compare in constant time and reject requests where `|now - t| > 300` seconds. Reference receivers: https://github.com/SheldonZhuang/housing-sentinel-ai/tree/main/recipes (`webhook-receiver-node.js`, `webhook-receiver-python.py`).
+
+---
+
+## 4. MCP server
+
+- Endpoint: `https://api.housingsentinel.cn/mcp` (Streamable HTTP, stateless; same Bearer key as REST).
+- Mainland proxy: `https://housingpi-proxy-anirmyfaea.cn-shanghai.fcapp.run/mcp` (use this for domestic AI platforms such as Coze / ModelScope).
+- Server card: `https://api.housingsentinel.cn/.well-known/mcp/server-card.json`.
+- stdio (clients without remote HTTP): `npx -y housing-sentinel-mcp` with env `HOUSING_SENTINEL_API_KEY=hs_live_...`.
+
+Claude Code:
+```bash
+claude mcp add --transport http housing-sentinel https://api.housingsentinel.cn/mcp \
+  --header "Authorization: Bearer hs_live_YOUR_KEY"
+```
+
+**Tools** (all read-only and idempotent; annotations set):
+
+| Tool | Args | Description |
+|------|------|-------------|
+| `list_cities` | — | Accessible cities, thresholds, tier/scope and trial/credit status |
+| `get_market_signal` | `city` | Current phase, first/second-hand absorption cycle, inventory, monthly averages, data date |
+| `get_metrics` | `city`, `from?`, `to?` | Daily indicator series (full scope; 366-day max span) |
+| `get_history` | `city`, `from?`, `to?` | Raw daily rows (full scope; max 400 rows) |
+
+**Prompts:** `daily_brief` (optional `cities`, comma-separated), `compare_cities` (`cities`, comma-separated).
+**Resources:** `housing://llms.txt` (this project's llms.txt), `housing://thresholds` (per-city phase thresholds as JSON).
+
+MCP errors are returned as tool error results with the same tier guidance as REST (including `subscribeUrl` and `pricing`).
+
+---
+
+## 5. Errors
+
+Error body:
+```json
+{
+  "success": false,
+  "error": {
+    "code": "CITY_NOT_SUBSCRIBED",
+    "message": "城市 shenzhen 不在当前订阅范围内…",
+    "subscribeUrl": "https://housingsentinel.cn/agent",
+    "pricing": "单城市 ¥99 起/年…"
+  }
+}
+```
+
+| HTTP | Code | Meaning |
+|------|------|---------|
+| 400 | `BAD_SINCE` | `since` is not a valid ISO 8601 time |
+| 400 | `BAD_DATE` / `BAD_RANGE` / `RANGE_TOO_LARGE` | Invalid date, `from > to`, or span too large |
+| 400 | `BAD_URL` / `BAD_CITIES` / `BAD_EVENTS` / `TOO_MANY_WEBHOOKS` | Invalid webhook registration |
+| 401 | `INVALID_API_KEY` | Missing or invalid API key |
+| 403 | `CITY_NOT_SUBSCRIBED` | City not in the current tier's scope |
+| 403 | `FREE_TIER_LIMIT` | `free` / `public-demo` cannot use metrics, history or webhooks |
+| 404 | `CITY_NOT_FOUND` / `NO_DATA` / `NOT_FOUND` | Unknown/inactive city, no data, or missing webhook |
+| 429 | `RATE_LIMITED` | Rate limit exceeded (see `Retry-After`) |
+
+`403` and `429` responses always include `subscribeUrl` and `pricing` so an agent can relay the upgrade path to its user.
+
+---
+
+## 6. Data model and methodology
+
+**Daily fields** (`/history`): `firstHandSubscription` (new-home subscriptions), `firstHandTransaction` (new-home contracted sales), `secondHandTransaction` (second-hand contracted sales), `firstHandInventory`, `secondHandInventory`. Unit: residential units (套).
+
+**Monthly reference (`getMonthlyRef` v2.1)** — how "average monthly sales" is derived on date D:
+1. If the current month has ≥3 records and their sum > 0 → daily average × days in month (projection, `isMonthlySnapshot: false`).
+2. Else if the last record in the current month falls on the month's last day and the sum > 0 → use the month total as-is (`isMonthlySnapshot: true`; covers pure-monthly cities).
+3. Else → use the most recent earlier month with a positive total (`isMonthlySnapshot: true`; covers the first 1–2 days of a month, monthly-snapshot cities, and all-zero holiday months).
+
+**Absorption cycle:** `inventory ÷ monthly reference`, rounded to 1 decimal.
+
+**Market phase:** absorption cycle takes precedence over transaction volume:
+- Default thresholds: cycle ≥ 18 months → 防守期 (defense); 12–18 → 观察期 (watch); 8–12 → 进攻/买入期 (buy); < 8 → 快速进攻/买入期 (strong buy). Some cities use different thresholds — read `thresholds` from `/cities` or the signal.
+- Without a cycle, volume is compared with the city's `monthlyBullLine` / `monthlyBoomLine` (and `monthlyProsperityLine` for 4-level cities) → 突破荣枯线 / 突破景气线 / 突破暴涨线 / 防守期.
+- No usable data → 数据不足 (`phaseSource: "none"`).
+
+**Special city shapes:**
+- Monthly cities: Chengdu, Chongqing (`firstHandPeriod: "monthly"`; one month-end record per month).
+- Sparse cities: Wuxi (`secondHandSparse`): `null` second-hand values mean "source interrupted", are not counted as zero days, and after the stale threshold the signal reports `secondHand.interrupted: true` and `phase: "数据不足"`.
+- Tier D free cities (Taiyuan, Haikou, Hohhot, Urumqi, Lhasa): no usable public residential unit counts; fields are `null`, pages state why, free to view.
+- Newer cities using third-party monthly data (Fang.com new homes, China Index Academy resale) are labelled "trend only" on the site.
+
+**Sources:** official channels of each city's housing authority (住建局 / official real-estate information sites), scraped daily and stored directly — not third-party reposts. Data updates once per day; recommended polling interval ≥ 1 hour. Use `since` / `If-None-Match` to poll cheaply.
+
+---
+
+## 7. Integration recipes and links
+
+- Recipes (Claude Code, Claude Desktop/Cursor, n8n, Coze, Dify, OpenAI Agents SDK, polling with ETag, webhook receivers, mainland LLM function calling): https://github.com/SheldonZhuang/housing-sentinel-ai/tree/main/recipes
+- OpenAPI spec (self-hosted): https://www.housingsentinel.cn/openapi.yaml
+- MCP server card: https://api.housingsentinel.cn/.well-known/mcp/server-card.json
+- MCP registry: `cn.housingsentinel/housing-sentinel` · Smithery: https://smithery.ai/servers/sdzhuang/housing-sentinel-ai · ModelScope: https://modelscope.cn/mcp/servers/Sheldon2026/housing-sentinel
+- Coze plugin: search "房哨兵" in the Coze plugin store (uses the mainland proxy).
+- GitHub: https://github.com/SheldonZhuang/housing-sentinel-ai
+
+## 8. Terms and disclaimer
+
+- Data is licensed for the subscriber's / trial user's own use only; redistribution as a data service is prohibited.
+- The service provides data and derived signals only; it does not provide personalized investment advice, and all outputs carry a "not investment advice" disclaimer.
+- Contact: WeChat `SheldonZhuang`.
