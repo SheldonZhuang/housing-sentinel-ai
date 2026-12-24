@@ -2,7 +2,7 @@
 
 # 🏠 Housing Sentinel (房哨兵) — AI Integration Hub
 
-**Bring official daily housing-transaction data and offense/defense market signals for 71 major Chinese cities into your AI agents and automation workflows**
+**Bring Chinese city-level housing transaction data (mostly official daily disclosures) and offense/defense market signals for 71 major cities into your AI agents and automation workflows**
 
 [![官网](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-housingsentinel.cn-1677ff)](https://housingsentinel.cn)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-8b5cf6)](#option-a-mcp-claude--cursor-recommended)

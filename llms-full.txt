@@ -41,7 +41,7 @@ This file is the long-form companion to `llms.txt`: request/response shapes, tie
 - Single-city yearly subscription: **¥99 / ¥199 / ¥399** per year depending on the city's data completeness (tiers C / B / A; USD $15 / $30 / $60).
 - National plan: **¥3,999 / year** for all 71 cities (USD $599).
 - API credit pack: **¥199** for 1,000 calls, valid 30 days, all 71 cities, 90-day history (USD $30).
-- Cities with no usable public data (tier D: Taiyuan, Haikou, Hohhot, Urumqi, Lhasa) are free to view and are not sold separately; they are included in the national plan.
+- Cities with no usable public data (tier D: Taiyuan, Hohhot, Urumqi, Lhasa) are free to view and are not sold separately; they are included in the national plan.
 - Institutional plan: contact WeChat `SheldonZhuang`.
 - Purchase / subscribe: https://housingsentinel.cn/agent — access is restored immediately after payment.
 
@@ -325,10 +325,10 @@ Error body:
 **Special city shapes:**
 - Monthly cities: Chengdu, Chongqing (`firstHandPeriod: "monthly"`; one month-end record per month).
 - Sparse cities: Wuxi (`secondHandSparse`): `null` second-hand values mean "source interrupted", are not counted as zero days, and after the stale threshold the signal reports `secondHand.interrupted: true` and `phase: "数据不足"`.
-- Tier D free cities (Taiyuan, Haikou, Hohhot, Urumqi, Lhasa): no usable public residential unit counts; fields are `null`, pages state why, free to view.
+- Tier D free cities (Taiyuan, Hohhot, Urumqi, Lhasa): no usable public residential unit counts; fields are `null`, pages state why, free to view.
 - Newer cities using third-party monthly data (Fang.com new homes, China Index Academy resale) are labelled "trend only" on the site.
 
-**Sources:** official channels of each city's housing authority (住建局 / official real-estate information sites), scraped daily and stored directly — not third-party reposts. Data updates once per day; recommended polling interval ≥ 1 hour. Use `since` / `If-None-Match` to poll cheaply.
+**Sources:** mainly official channels of each city's housing authority (住建局 / official real-estate information sites); some cities use third-party monthly/weekly reports (Fang.com, China Index Academy, CRIC, Gotohui) labelled with caliber and source on the city page. Data updates once per day (some monthly cities at month end); recommended polling interval ≥ 1 hour. Use `since` / `If-None-Match` to poll cheaply.
 
 ---
 

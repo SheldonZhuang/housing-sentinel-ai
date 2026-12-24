@@ -4,7 +4,7 @@
 
 **把中国 71 城官方房产成交数据与进攻/防守市场信号，接入你的 AI Agent 和自动化工作流**
 
-Connect official daily housing-transaction data & market signals for 71 major Chinese cities<br>to your AI agents and workflows.
+Connect Chinese city-level housing transaction data (mostly official daily disclosures) & market signals for 71 major cities<br>to your AI agents and workflows.
 
 [![官网](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-housingsentinel.cn-1677ff)](https://housingsentinel.cn)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-8b5cf6)](#方式-amcp-接入claude--cursor-等推荐)
@@ -257,7 +257,7 @@ MCP server 1.3.0 在 4 个工具之外提供：
 
 ## English Summary
 
-**Housing Sentinel** provides official daily housing-transaction data and offense/defense market signals for 71 major Chinese cities (Beijing, Shanghai, Shenzhen, Guangzhou, Dongguan, Foshan, Zhuhai, Zhongshan, Huizhou, Jiangmen, Hangzhou, Nanjing, Suzhou, Wuxi, Ningbo, Wenzhou, Jiaxing, Nantong, Changzhou, Xuzhou, Shaoxing, Jinhua, Yangzhou, Yancheng, Taizhou (Jiangsu), Zhenjiang, Xiamen, Fuzhou, Quanzhou, Zhangzhou, Shantou, Tianjin, Shijiazhuang, Tangshan, Langfang, Baoding, Qingdao, Jinan, Yantai, Weihai, Zibo, Jining, Wuhan, Zhengzhou, Changsha, Hefei, Nanchang, Xiangyang, Luoyang, Yueyang, Ganzhou, Wuhu, Chongqing, Chengdu, Xi’an, Kunming, Nanning, Guiyang, Lanzhou, Yinchuan, Xining, Sanya, Harbin, Shenyang, Dalian, Changchun, Taiyuan, Haikou, Hohhot, Urumqi, Lhasa). Signals are derived from second-hand inventory absorption cycles: **≥18 months = defense, 12–18 = watch, 8–12 = buy, <8 = strong buy**.
+**Housing Sentinel** provides housing-transaction data (mostly official daily disclosures, plus third-party monthly reports where labelled) and offense/defense market signals for 71 major Chinese cities (Beijing, Shanghai, Shenzhen, Guangzhou, Dongguan, Foshan, Zhuhai, Zhongshan, Huizhou, Jiangmen, Hangzhou, Nanjing, Suzhou, Wuxi, Ningbo, Wenzhou, Jiaxing, Nantong, Changzhou, Xuzhou, Shaoxing, Jinhua, Yangzhou, Yancheng, Taizhou (Jiangsu), Zhenjiang, Xiamen, Fuzhou, Quanzhou, Zhangzhou, Shantou, Tianjin, Shijiazhuang, Tangshan, Langfang, Baoding, Qingdao, Jinan, Yantai, Weihai, Zibo, Jining, Wuhan, Zhengzhou, Changsha, Hefei, Nanchang, Xiangyang, Luoyang, Yueyang, Ganzhou, Wuhu, Chongqing, Chengdu, Xi’an, Kunming, Nanning, Guiyang, Lanzhou, Yinchuan, Xining, Sanya, Harbin, Shenyang, Dalian, Changchun, Taiyuan, Haikou, Hohhot, Urumqi, Lhasa). Signals are derived from second-hand inventory absorption cycles: **≥18 months = defense, 12–18 = watch, 8–12 = buy, <8 = strong buy**.
 
 **Getting started:** log in at [housingsentinel.cn](https://housingsentinel.cn) → generate an API key under **My → AI Agent** → connect via the remote MCP server (`https://api.housingsentinel.cn/mcp`, Bearer auth; or `npx -y housing-sentinel-mcp` for stdio clients) or REST (`/api/v1/signals`, spec in [`openapi.yaml`](./openapi.yaml)). New users get a **free 3-day trial of all 71 cities** starting from the first API call, and Shenzhen’s current signal stays free forever afterwards — no subscription required. A public no-key endpoint `GET /api/v1/cities/{city}/card` returns any city’s latest transactions and market phase. A ready-made [Claude Skill](./skills/housing-sentinel/SKILL.md) teaches your agent both the API and the decision framework. Change-driven access: `/signals?since=` + ETag/304, and HMAC-signed webhooks (`data.updated` / `phase.changed`). Copy-paste integrations live in [`recipes/`](./recipes).
 
