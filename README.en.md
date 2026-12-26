@@ -49,7 +49,7 @@ This repository is its **AI Integration Hub**: connect the data and signals to C
 
 | Data | Notes |
 |---|---|
-| New-home & second-hand residential transactions (registered) | Daily (Chengdu/Chongqing new-home data is weekly per official releases; Guangzhou second-hand is monthly) |
+| New-home & second-hand residential transactions (registered) | Daily (Chengdu/Chongqing new-home data is monthly per official releases; Guangzhou second-hand is monthly) |
 | New-home & second-hand residential inventory | Daily, or per each city's official publication cadence |
 | Inventory absorption cycle | Inventory ÷ average monthly transactions (in months), reported separately for new-home and second-hand |
 | Market phase signal | Defense / Watch / Buy / Strong Buy (city-specific thresholds returned with each response) |
@@ -71,7 +71,7 @@ Cities without absorption-cycle data fall back to a monthly-volume test (bull li
 
 ## Quick Start (3 Steps)
 
-1. **Log in**: at [housingsentinel.cn](https://housingsentinel.cn) or via the WeChat mini program "房哨兵" (subscribe to a single city from ¥99/year (approx. $15; ¥99/¥199/¥399 by data completeness) or the nationwide plan at ¥3,999/year (approx. $599) to unlock all 71 cities; without a subscription you still get a free 3-day all-city trial, then Shenzhen’s current signal for free forever; credit pack ¥199 / 1,000 calls / 30 days)
+1. **Log in**: at [housingsentinel.cn](https://housingsentinel.cn) or via the WeChat mini program "房哨兵" (subscribe to a single city from ¥99/year ($15; $15/$30/$60 by data completeness) or the nationwide plan at ¥3,999/$599/year to unlock all 71 cities; without a subscription you still get a free 3-day all-city trial, then Shenzhen’s current signal for free forever; credit pack ¥199 / 1,000 calls / 30 days)
 2. **Get a key**: after logging in, go to **My → AI Agent**（我的→接入AI Agent） and generate an API key (`hs_live_...`)
 3. **Connect** (pick any option below):
 
@@ -238,16 +238,16 @@ The docs and example code in this repository are free to use for integrating wit
 ## FAQ
 
 **Q: Can I try it without subscribing?**
-Yes. Log in and generate an API key — you can query all 71 cities free for **3 days from your first call** (signals, metric series, and the last 30 days of raw data, at 10 req/min / 100 req/day), and Shenzhen’s current signal stays free forever afterwards. Without logging in you can call the public endpoint `GET /api/v1/cities/{city}/card`. Need more? Credit pack ¥199 / 1,000 calls / 30 days (all cities, 90-day history). You can also view each city's current-day/current-month figures free at [housingsentinel.cn](https://housingsentinel.cn). Subscribing to any city (¥399/year per city, approx. $60; nationwide plan ¥3,999/year, approx. $599) unlocks that city's full data and higher limits.
+Yes. Log in and generate an API key — you can query all 71 cities free for **3 days from your first call** (signals, metric series, and the last 30 days of raw data, at 10 req/min / 100 req/day), and Shenzhen’s current signal stays free forever afterwards. Without logging in you can call the public endpoint `GET /api/v1/cities/{city}/card`. Need more? Credit pack ¥199 / 1,000 calls / 30 days (all cities, 90-day history). You can also view each city's current-day/current-month figures free at [housingsentinel.cn](https://housingsentinel.cn). Subscribing to a city from ¥99/year ($15/$30/$60 by data completeness; nationwide plan ¥3,999/$599) unlocks that city's full data and higher limits.
 
 **Q: What if my key leaks?**
 Log in, go to **My → AI Agent**（我的→接入AI Agent）, and click "Reset key". The old key is invalidated instantly — just update your agent config with the new one.
 
 **Q: Why is the new-home absorption cycle null for Chengdu/Chongqing?**
-For these two cities the official new-home figures are weekly transactions plus units *approved for listing that month* (not a cumulative for-sale inventory). Computing an absorption cycle from that would be misleading, so we honestly return null; rely on the second-hand metrics and transaction volumes instead.
+For these two cities the official new-home figures are monthly transactions plus units *approved for listing that month* (not a cumulative for-sale inventory). Computing an absorption cycle from that would be misleading, so we honestly return null; rely on the second-hand metrics and transaction volumes instead.
 
 **Q: Is the data reliable?**
-All data comes from each city's housing authority's official publication channels, collected automatically every day with multiple fallback and validation layers (details in the product).
+Data comes mainly from each city's housing authority's official publication channels; some cities use third-party monthly reports (Fang.com, China Index Academy, CRIC, Gotohui), labelled with caliber and source on the city page. It is collected automatically every day with multiple fallback and validation layers (details in the product).
 
 **Q: My city isn't on the list?**
 Submit a city request on the website — subscription demand is the top factor in deciding which city we launch next.

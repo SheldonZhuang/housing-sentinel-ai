@@ -21,7 +21,7 @@ Each file is copy-paste ready. Get an API key (`hs_live_...`) at [housingsentine
 ## 怎么选 / Which one
 
 - **只要每天看一眼**：`claude-code-daily.md` 或扣子/Dify 定时工作流。
-- **数据一变就处理**：Webhook（试用/点数包/订阅可用）> `since` + ETag 轮询（所有层级可用，免费层仅深圳）。
+- **数据一变就处理**：Webhook（试用/点数包/订阅/机构版可用）> `since` + ETag 轮询（所有层级可用，免费层仅深圳）。
 - **用 DeepSeek / 通义 / 元宝 / 豆包**：`cn-llm.md`（这些 App 的聊天框不能直接接数据）。
 - **在自己的 Agent 里用**：`openai-agents-sdk.py`、`claude-desktop-cursor.md`。
 
